@@ -6,7 +6,7 @@
 //     close of the previous 60 bars). This only fires on genuine upside
 //     momentum, so in a flat or falling market the bot sits in cash.
 //   - EXIT when the close breaks below the 120-minute low (the min close of
-//     the last 120 bars, current bar included) or falls 2% below the peak
+//     the last 120 bars, current bar included) or falls 2.5% below the peak
 //     close reached while holding (trailing stop). The slow exit keeps the
 //     bot in the drift and out of the worst drops.
 //   - No wall clock, no randomness, no network: a pure function of the bars
@@ -23,7 +23,7 @@ import type { BarsState, Batch, OrderInput } from './vendor/makefun-bars.ts';
 const SYMBOL = 'CBBTC';
 const HI_N = 60; // entry: new high over the previous 60 closes
 const LO_N = 120; // exit: close at/below the low of the last 120 closes
-const TRAIL_BPS = 200; // exit: 2% below the peak close while holding
+const TRAIL_BPS = 250; // exit: 2.5% below the peak close while holding (looser than 2%: rides the drift longer, fewer whipsaw exits on pullbacks)
 const MAX_SLIP_BPS = 300; // generous: 1-min moves are tiny vs this
 
 // Raw close prices (bigint, exact) in bar order.

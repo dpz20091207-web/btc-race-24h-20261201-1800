@@ -11,7 +11,7 @@ A long-only CBBTC trading bot for the [btc-race-24h-20261201-1800](https://make.
 Simple Donchian breakout, written from scratch for this entry:
 
 - **Enter** (full size) when the close makes a new 60-minute high — only genuine upside momentum gets the bot long, so it sits in cash in flat or falling markets.
-- **Exit** when the close breaks below the 120-minute low, or falls 2% below the peak close reached while holding (trailing stop).
+- **Exit** when the close breaks below the 120-minute low, or falls 2.5% below the peak close reached while holding (trailing stop).
 - One position at a time, long only, no leverage. Pure function of the bars received: no wall clock, no randomness, no network.
 
 ## Dev grade
